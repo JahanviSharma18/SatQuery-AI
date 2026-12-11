@@ -1,0 +1,137 @@
+# ==============================================================================
+# SatQuery AI - Dataset Configuration & Sensor Specifications
+# Smart India Hackathon 2026 - SIH26167
+# ==============================================================================
+
+# Sensor-agnostic band configurations and normalization constants
+sensors:
+  optical_rgb:
+    bands: ["Red", "Green", "Blue"]
+    num_channels: 3
+    mean: [0.485, 0.456, 0.406]
+    std: [0.229, 0.224, 0.225]
+    bit_depth: 8
+    max_val: 255.0
+
+  cartosat_2s:
+    description: "ISRO Cartosat-2S High-Resolution Optical Imagery"
+    bands: ["PAN"] # Or multispectral 4 bands: B, G, R, NIR
+    num_channels: 4
+    spatial_resolution_meters: 0.65
+    mean: [0.35, 0.38, 0.34, 0.40]
+    std: [0.18, 0.19, 0.17, 0.22]
+    max_val: 1023.0 # 10-bit or 16-bit radiometric resolution
+
+  risat_sar:
+    description: "ISRO Radar Imaging Satellite (RISAT-1 / RISAT-1A / EOS-04) SAR"
+    polarizations: ["HH", "HV"] # Or circular/hybrid modes
+    num_channels: 2
+    spatial_resolution_meters: 1.0 # High resolution spotlight or MRS
+    apply_db_transform: true
+    min_db: -35.0
+    max_db: 5.0
+    mean: [-18.5, -24.2]
+    std: [5.2, 5.8]
+
+  sentinel_2:
+    bands: ["B02", "B03", "B04", "B08"] # RGB + NIR 10m bands
+    all_bands: ["B01", "B02", "B03", "B04", "B05", "B06", "B07", "B08", "B8A", "B09", "B11", "B12"]
+    num_channels: 4
+    mean: [1353.7, 1117.2, 1041.8, 2218.4] # L2A Surface Reflectance scale
+    std: [897.2, 736.0, 684.8, 1320.1]
+    max_val: 10000.0
+
+  sentinel_1:
+    polarizations: ["VV", "VH"]
+    num_channels: 2
+    apply_db_transform: true
+    min_db: -30.0
+    max_db: 0.0
+    mean: [-12.54, -19.27]
+    std: [5.24, 5.86]
+
+# ------------------------------------------------------------------------------
+# Specific Dataset Adapters Configuration
+# ------------------------------------------------------------------------------
+
+bigearthnet_v2:
+  name: "BigEarthNet-v2.0"
+  root_dir: "./data/raw/BigEarthNet-v2.0"
+  s2_dir: "./data/raw/BigEarthNet-v2.0/BigEarthNet-S2"
+  s1_dir: "./data/raw/BigEarthNet-v2.0/BigEarthNet-S1"
+  metadata_parquet: "./data/raw/BigEarthNet-v2.0/metadata.parquet"
+  split_dir: "./data/raw/BigEarthNet-v2.0/splits"
+  selected_s2_bands: ["B02", "B03", "B04", "B08"] # 10m bands
+  selected_s1_bands: ["VV", "VH"]
+  num_classes: 19
+  classes_19:
+    - "Urban fabric"
+    - "Industrial or commercial units"
+    - "Arable land"
+    - "Permanent crops"
+    - "Pastures"
+    - "Complex cultivation patterns"
+    - "Land principally occupied by agriculture, with significant areas of natural vegetation"
+    - "Agro-forestry areas"
+    - "Broad-leaved forest"
+    - "Coniferous forest"
+    - "Mixed forest"
+    - "Natural grassland and sparsely vegetated areas"
+    - "Moors, heathland and sclerophyllous vegetation"
+    - "Transitional woodland, shrub"
+    - "Beaches, dunes, sands"
+    - "Inland wetlands"
+    - "Coastal wetlands"
+    - "Inland waters"
+    - "Marine waters"
+
+bigearthnet_txt:
+  name: "BigEarthNet.txt"
+  root_dir: "./data/raw/BigEarthNet-txt"
+  caption_file: "./data/raw/BigEarthNet-txt/captions.json"
+  vqa_file: "./data/raw/BigEarthNet-txt/vqa_annotations.json"
+  grounding_file: "./data/raw/BigEarthNet-txt/grounding_annotations.json"
+
+vrsbench:
+  name: "VRSBench"
+  root_dir: "./data/raw/VRSBench"
+  image_dir: "./data/raw/VRSBench/images"
+  vqa_json: "./data/raw/VRSBench/vqa.json"
+  grounding_json: "./data/raw/VRSBench/grounding.json"
+  caption_json: "./data/raw/VRSBench/caption.json"
+  coordinate_scale: 100.0 # VRSBench raw grounding boxes use [0, 100] coordinates
+
+rsvqa:
+  name: "RSVQA"
+  variant: "HR" # "LR" or "HR"
+  root_dir: "./data/raw/RSVQA"
+  image_dir: "./data/raw/RSVQA/Images"
+  questions_json: "./data/raw/RSVQA/USGS_split_train_questions.json"
+  answers_json: "./data/raw/RSVQA/USGS_split_train_answers.json"
+
+cdvqa:
+  name: "CDVQA"
+  root_dir: "./data/raw/CDVQA"
+  image_a_dir: "./data/raw/CDVQA/A"
+  image_b_dir: "./data/raw/CDVQA/B"
+  qa_json: "./data/raw/CDVQA/qa.json"
+
+levir_cd:
+  name: "LEVIR-CD"
+  root_dir: "./data/raw/LEVIR-CD"
+  train_a: "./data/raw/LEVIR-CD/train/A"
+  train_b: "./data/raw/LEVIR-CD/train/B"
+  train_label: "./data/raw/LEVIR-CD/train/label"
+  val_a: "./data/raw/LEVIR-CD/val/A"
+  val_b: "./data/raw/LEVIR-CD/val/B"
+  val_label: "./data/raw/LEVIR-CD/val/label"
+  test_a: "./data/raw/LEVIR-CD/test/A"
+  test_b: "./data/raw/LEVIR-CD/test/B"
+  test_label: "./data/raw/LEVIR-CD/test/label"
+
+sen12ms:
+  name: "SEN12MS"
+  root_dir: "./data/raw/SEN12MS"
+  s1_dir: "./data/raw/SEN12MS/s1"
+  s2_dir: "./data/raw/SEN12MS/s2"
+  lc_dir: "./data/raw/SEN12MS/lc"

@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "D:\\satquery\\final_model\\datasets",
+  "weights_dir": "weights",
+  "runs_dir": "runs",
+  "uuid": "f75561af9d892b5d68d9127d20452d071d01a0ae7fa4e340b76cabb29e598d32",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

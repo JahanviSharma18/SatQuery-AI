@@ -1,0 +1,64 @@
+# ==============================================================================
+# SatQuery AI - Central System Configuration
+# Smart India Hackathon 2026 - SIH26167
+# ==============================================================================
+# DOCUMENTATION:
+# 1. What each variable controls:
+#    - system: seed, device selection, precision modes, and logging levels.
+#    - paths: roots for raw datasets, processed tensors, checkpoints, and export artifacts.
+#    - hardware: batch scaling, worker counts, and gradient accumulation tuned for local
+#      NVIDIA RTX 4050 Laptop GPU (6GB VRAM) and Colab GPU.
+# 2. Variables requiring user modification when integrating real datasets:
+#    - paths.data_root / paths.raw_dir: path where external datasets are unzipped.
+# 3. Variables depending on satellite sensor:
+#    - optical_bands, sar_bands, normalization stats (see dataset_config.yaml).
+# 4. Variables depending on model architecture:
+#    - batch_size, image_size, gradient_accumulation_steps (see model_config.yaml).
+# 5. Variables safe to retain as defaults:
+#    - random_seed, early_stopping_patience, logging.level, device fallback.
+# ==============================================================================
+
+system:
+  project_name: "SatQuery-AI"
+  version: "1.0.0"
+  random_seed: 42
+  deterministic: true
+  benchmark: false
+
+paths:
+  data_root: "./data"
+  raw_dir: "./data/raw"
+  processed_dir: "./data/processed"
+  interim_dir: "./data/interim"
+  manifest_dir: "./data/manifests"
+  checkpoint_dir: "./models/checkpoints"
+  pretrained_dir: "./models/pretrained"
+  output_dir: "./outputs"
+
+hardware:
+  # Device: "cuda", "cuda:0", or "cpu". If "cuda" requested but unavailable, falls back to "cpu".
+  device: "cuda"
+  # Target hardware profile: "rtx_4050_6gb" or "colab_gpu" or "cpu"
+  profile: "rtx_4050_6gb"
+  # Set pin_memory to true for faster host-to-device transfers if RAM permits
+  pin_memory: true
+  # Number of DataLoader worker processes (keep 0-4 on Windows to prevent shared-memory deadlocks)
+  num_workers: 2
+  # Automatic Mixed Precision: "no", "fp16", or "bf16"
+  mixed_precision: "fp16"
+  # Enable memory-efficient gradient checkpointing when VRAM <= 6GB
+  gradient_checkpointing: true
+  # Max GPU memory allocation fraction (prevent OOM crashes on Windows)
+  gpu_memory_fraction: 0.90
+
+training:
+  early_stopping_patience: 10
+  gradient_clip_norm: 1.0
+  save_top_k: 3
+  resume_from_checkpoint: null
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_to_file: true
+  log_file: "./outputs/satquery.log"
+  rich_logging: true

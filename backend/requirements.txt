@@ -1,0 +1,44 @@
+# SatQuery AI - Dependencies (Local Windows / Linux)
+# Core PyTorch and Deep Learning
+torch>=2.2.0
+torchvision>=0.17.0
+torchaudio>=2.2.0
+transformers>=4.40.0
+accelerate>=0.29.0
+peft>=0.10.0
+safetensors>=0.4.0
+
+# Remote Sensing & Geospatial Processing
+# Note: On Windows, rasterio wheels can also be installed via pip or conda-forge.
+# If rasterio fails to install on Windows, tifffile provides full multi-band GeoTIFF fallback.
+tifffile>=2024.1.0
+shapely>=2.0.0
+pyproj>=3.6.0
+
+# Scientific Computing & Computer Vision
+numpy>=1.24.0,<2.1.0
+scipy>=1.11.0
+pandas>=2.0.0
+scikit-learn>=1.3.0
+scikit-image>=0.22.0
+opencv-python-headless>=4.8.0
+Pillow>=10.0.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+albumentations>=1.4.0
+
+# Configuration, Utilities & Logging
+pyyaml>=6.0.1
+python-dotenv>=1.0.0
+tqdm>=4.66.0
+rich>=13.7.0
+
+# API & Service Layer
+fastapi>=0.110.0
+uvicorn[standard]>=0.28.0
+pydantic>=2.6.0
+python-multipart>=0.0.9
+
+# Testing
+pytest>=8.0.0
+pytest-cov>=4.1.0

@@ -1,0 +1,152 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@layer base {
+  html {
+    color-scheme: dark;
+    font-family: var(--sq-font-sans);
+    background-color: var(--sq-bg-void);
+    color: var(--sq-text-primary);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--sq-bg-void);
+    color: var(--sq-text-primary);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--sq-font-display);
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--sq-font-mono);
+  }
+}
+
+/* Subtle Space Telemetry Grid */
+.sq-space-grid {
+  background-image:
+    radial-gradient(circle at 18% 0%, rgba(34, 211, 238, 0.06) 0%, transparent 42%),
+    radial-gradient(circle at 88% 12%, rgba(59, 130, 246, 0.06) 0%, transparent 38%),
+    linear-gradient(to right, rgba(148, 163, 184, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+/* Restrained Space-Tech Animations */
+@keyframes sq-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sq-modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes sq-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sq-pulse-ring {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes sq-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.sq-animate-in {
+  animation: sq-fade-in var(--sq-duration-normal) var(--sq-ease) both;
+}
+
+.sq-animate-modal {
+  animation: sq-modal-in var(--sq-duration-normal) var(--sq-ease) both;
+}
+
+.sq-animate-orbit {
+  animation: sq-orbit-spin 2.8s linear infinite;
+}
+
+.sq-animate-orbit-reverse {
+  animation: sq-orbit-spin 4.4s linear infinite reverse;
+}
+
+.sq-animate-pulse-ring {
+  animation: sq-pulse-ring 2.2s ease-in-out infinite;
+}
+
+.sq-skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(22, 34, 56, 0.7) 25%,
+    rgba(34, 211, 238, 0.08) 50%,
+    rgba(22, 34, 56, 0.7) 75%
+  );
+  background-size: 200% 100%;
+  animation: sq-shimmer 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sq-animate-in,
+  .sq-animate-modal,
+  .sq-animate-orbit,
+  .sq-animate-orbit-reverse,
+  .sq-animate-pulse-ring,
+  .sq-skeleton {
+    animation: none !important;
+  }
+}
+
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--sq-bg-void);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.4);
+}

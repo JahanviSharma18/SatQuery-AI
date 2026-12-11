@@ -1,0 +1,120 @@
+# ==============================================================================
+# SatQuery AI - Model Architectures & Specialist Configurations
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# 1. Remote-Sensing Visual Question Answering (VQA) Specialist
+# ------------------------------------------------------------------------------
+vqa:
+  model_name: "geochat_rs_vqa"
+  # Default base architecture: Pretrained Remote Sensing Vision-Language Model
+  # Primary reference: MBZUAI Oryx GeoChat (LLaVA-1.5 RS adapted) or RS-LLaVA
+  base_model_path: "MBZUAI/geochat-7b"
+  vision_encoder: "openai/clip-vit-large-patch14-336"
+  fallback_model: "rs_vqa_lightweight"
+  
+  # Image & Sequence specs
+  image_size: [336, 336]
+  max_sequence_length: 512
+  max_new_tokens: 128
+  
+  # Fine-Tuning Strategy: Parameter Efficient Fine-Tuning (PEFT / QLoRA)
+  # Essential for 6GB VRAM RTX 4050 and Colab T4
+  peft:
+    enabled: true
+    method: "lora"
+    lora_r: 16
+    lora_alpha: 32
+    lora_dropout: 0.05
+    target_modules: ["q_proj", "v_proj", "k_proj", "out_proj"]
+    quantization_4bit: true
+    bnb_4bit_compute_dtype: "float16"
+    bnb_4bit_quant_type: "nf4"
+
+  training:
+    batch_size: 1               # Micro-batch size per device for 6GB VRAM
+    gradient_accumulation_steps: 8  # Effective batch size = 8
+    learning_rate: 0.0002
+    warmup_ratio: 0.03
+    epochs: 5
+    weight_decay: 0.01
+    optimizer: "AdamW"
+    lr_scheduler: "cosine"
+    fp16: true
+
+# ------------------------------------------------------------------------------
+# 2. Text-Guided Grounding & Localization Specialist
+# ------------------------------------------------------------------------------
+grounding:
+  model_name: "sat_grounding_dino"
+  # Model family: Text-guided object detector with multi-scale cross-attention
+  architecture: "GroundingDINO"
+  backbone: "swin_t"             # Swin-Tiny or ResNet-50 backbone for memory efficiency
+  num_queries: 300
+  image_size: [512, 512]
+  box_threshold: 0.30
+  text_threshold: 0.25
+  nms_threshold: 0.50
+  coordinate_format: "normalized_xyxy" # Range [0.0, 1.0]
+  
+  training:
+    batch_size: 2
+    gradient_accumulation_steps: 4
+    learning_rate: 0.0001
+    backbone_lr: 0.00001
+    weight_decay: 0.0001
+    epochs: 15
+    iou_loss_coef: 2.0
+    l1_loss_coef: 5.0
+    focal_loss_coef: 1.0
+
+# ------------------------------------------------------------------------------
+# 3. Bi-Temporal Change Detection Specialist
+# ------------------------------------------------------------------------------
+change_detection:
+  model_name: "siamese_unet_cd"
+  # Siamese U-Net with shared ResNet18 encoder, difference + concatenation skip-links
+  architecture: "SiameseUNet"
+  encoder: "resnet18"
+  pretrained_encoder: true
+  in_channels: 3               # Sensor-agnostic: supports 3 (RGB/False Color) or 4 (NIR)
+  num_classes: 1               # Binary change: 0 = No change, 1 = Changed
+  image_size: [256, 256]
+  
+  loss:
+    bce_weight: 0.5
+    dice_weight: 0.5
+    pos_weight: 2.0            # Class imbalance correction for change detection
+
+  training:
+    batch_size: 8
+    gradient_accumulation_steps: 2
+    learning_rate: 0.0003
+    weight_decay: 0.0001
+    epochs: 40
+    lr_scheduler: "cosine"
+    early_stopping_patience: 10
+
+# ------------------------------------------------------------------------------
+# 4. Optical-SAR Multimodal Fusion Specialist
+# ------------------------------------------------------------------------------
+fusion:
+  model_name: "optical_sar_dual_branch"
+  architecture: "DualBranchFusion"
+  optical_encoder: "resnet18"
+  sar_encoder: "resnet18"
+  optical_channels: 3          # Configurable: 3 (RGB/FCC), 4 (RGBN), or 12 (Sentinel-2)
+  sar_channels: 2              # 2 (VV, VH) or 1 (Single Pol: HH or VV)
+  fusion_type: "cross_attention" # Options: "concat", "cross_attention", "gated"
+  hidden_dim: 256
+  num_classes: 19              # BigEarthNet 19-class or custom land-cover schema
+  modality_dropout_prob: 0.20  # Train with missing modality robustness
+  
+  training:
+    batch_size: 16
+    gradient_accumulation_steps: 1
+    learning_rate: 0.0005
+    weight_decay: 0.0001
+    epochs: 30
+    loss: "multilabel_soft_margin"
+    pos_weight: null

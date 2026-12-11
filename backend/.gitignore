@@ -1,0 +1,67 @@
+# NEVER upload virtual environments
+/final_model/.venv/
+/backend/.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.so
+*$py.class
+
+# Virtual environments (all folders)
+**/.venv/
+**/venv/
+**/env/
+ENV/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Build files
+build/
+dist/
+*.egg-info/
+.eggs/
+wheels/
+
+# Data files
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/interim/*
+!data/interim/.gitkeep
+data/manifests/*
+!data/manifests/.gitkeep
+
+# Model checkpoints
+models/checkpoints/*
+!models/checkpoints/.gitkeep
+models/pretrained/*
+!models/pretrained/.gitkeep
+
+# IDE
+.vscode/
+.idea/
+
+# Cache and testing
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs and temporary files
+*.log
+*.tmp
+logs/
+
+# OS
+.DS_Store
+Thumbs.db
